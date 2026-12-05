@@ -53,7 +53,7 @@ What stands out:
 
 ## Limits
 
-One run per split, no repeated draws, so no error bars. Hyperparameters were tuned on a grid on `dev`. Meanings in the fastText space and frequencies come from
+One run per split, no repeated draws, so no error bars. In the weighted fits the frequency multiplies each row's squared error; other implementations of frequency-informed learning may scale the rows differently, and that was not compared. Hyperparameters were tuned on a grid on `dev`. Meanings in the fastText space and frequencies come from
 different corpora. The labels come from Apertium-kaz and have not been hand-checked yet.
 
 ## Files and rerun
