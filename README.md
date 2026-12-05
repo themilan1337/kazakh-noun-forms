@@ -5,7 +5,7 @@ case, number, possessive, the split into morphs, a corpus frequency and a 300-di
 It is the larger version of the 100-noun list sent on 10 November 2026, in the same layout, made for training
 and testing a discriminative lexicon model (for example with JudiLing) on held-out data.
 
-Nothing here has been trained or evaluated. The analyses come from an analyser, not from a person; a native-speaker
+The files themselves are data only; a first linear baseline on them is in `baseline/` (6 Dec 2026). The analyses come from an analyser, not from a person; a native-speaker
 check of a 50-row random sample is in progress (see Checking).
 
 ## Files (`data/`)
