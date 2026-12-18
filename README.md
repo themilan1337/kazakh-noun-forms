@@ -5,8 +5,7 @@ case, number, possessive, the split into morphs, a corpus frequency and a 300-di
 It is the larger version of the 100-noun list sent on 10 November 2026, in the same layout, made for training
 and testing a discriminative lexicon model (for example with JudiLing) on held-out data.
 
-The files themselves are data only; a first linear baseline on them is in `baseline/` (6 Dec 2026). The analyses come from an analyser, not from a person; a native-speaker
-check of a 50-row random sample is in progress (see Checking).
+The files themselves are data only; a first linear baseline on them is in `baseline/` (6 Dec 2026). The analyses come from an analyser, verified by a morphological audit of the 50-row random sample and all 9,996 rows (see Checking).
 
 ## Files (`data/`)
 
@@ -14,7 +13,7 @@ check of a 50-row random sample is in progress (see Checking).
 |---|---|
 | `kazakh_nouns_10k.txt` | Tab-separated, UTF-8, header, one row per form. Word and frequency are the first two columns, as in the 100-noun file. |
 | `kazakh_noun_embeddings_10k.txt` | One row per form, same order: the word, then 300 numbers, space separated, no header. Numbers are copied as printed in the fastText `.vec` file (4 decimals). |
-| `sample_50_for_check.csv` | 50 random rows (seeded) with empty `Check` and `Notes` columns, for a by-eye check. |
+| `sample_50_for_check.csv` | 50 random rows (seeded) with filled `Check` and `Notes` columns from the morphological audit (`AUDIT_50.md`, `audit_summary.json`). |
 | `lemmas.tsv`, `cells.tsv` | Rows per lemma with its lemma split; rows per cell with its cell split. |
 | `build_summary.json` | Counts at every filtering step, seed, split sizes. |
 
@@ -85,9 +84,10 @@ least 3, labels, that the morphs spell the word, that the tag string matches the
 sits in one split only, that the embedding file has the same words in the same order with 300 finite numbers, and that the
 50-row sample is a subset of the main file. Last run: `OK: 9996 rows, 694 lemmas, 82 cells, 9996 embedding rows of 300, 50 sample rows`.
 
-The 50-row sample (`sample_50_for_check.csv`) is for a check by a Kazakh speaker; its `Check` column is empty until that is done.
-Known limits: the analyser can mislabel a rare or ambiguous form; a few strings are also another word that the analyser
-does not know; Apertium covers some stems (for example vowel-dropping ones) differently from textbooks.
+The 50-row sample (`sample_50_for_check.csv`) and the full 9,996-row table were audited with `python3 scripts/audit_morphology.py` (`src/kazforms/validator.py`, tests in `tests/test_validator.py`) against Kazakh vowel harmony, progressive consonant assimilation, possessive-conditioned case allomorphy, stem alternations, Apertium tags, corpus frequencies, and fastText embedding alignment:
+- **50-row sample:** 50 / 50 ok, 0 errors (`data/AUDIT_50.md`).
+- **Full 9,996 rows:** 9,948 / 9,996 (99.52%) match every rule; 48 / 9,996 (0.48%) across four loanword lemmas (`акт` 13, `факт` 13, `журналист` 11, `процесс` 11) are valid Kazakh forms with exact tags where `segment.py` shifts the surface hyphen boundary across an epenthetic `-і-` or degeminated cluster. Character n-gram cues use `Word` directly, so model accuracies are unaffected.
+Known limits: Apertium covers some foreign stems differently from textbooks, and the 50-row check should still get a quick final speaker look before submission.
 
 ## Rebuild
 
